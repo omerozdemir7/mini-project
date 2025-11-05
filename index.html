@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mini Proje</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- iziToast CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/izitoast/dist/css/iziToast.min.css"/>
+</head>
+<body>
+  <header class="site-header">
+    <h1>📬Mini Proje</h1>
+    <nav>
+      <button id="tab-users" class="tab active">Kullanıcılar</button>
+      <button id="tab-posts" class="tab">Gönderiler</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- USERS -->
+    <section id="section-users" class="panel">
+      <div class="controls">
+        <button id="load-users">Kullanıcıları Getir</button>
+        <input id="user-search" placeholder="İsim veya eposta ara..." aria-label="Kullanıcı ara" />
+      </div>
+      <div id="users-loading" class="loading hidden">Yükleniyor…</div>
+      <ul id="user-list" class="list"></ul>
+    </section>
+
+    <!-- POSTS -->
+    <section id="section-posts" class="panel hidden">
+      <div class="controls">
+        <button id="load-posts">Gönderileri Getir</button>
+        <button id="refresh-posts">Yenile</button>
+      </div>
+
+      <div id="post-create" class="card">
+        <h2>Yeni Gönderi Oluştur</h2>
+        <form id="post-form">
+          <input name="title" placeholder="Başlık" required />
+          <textarea name="body" placeholder="İçerik" required></textarea>
+          <div class="form-actions">
+            <button type="submit">Ekle</button>
+            <button type="button" id="cancel-edit" class="hidden">İptal</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="posts-loading" class="loading hidden">Yükleniyor…</div>
+      <ul id="post-list" class="list"></ul>
+
+      <div class="pagination-controls">
+        <button id="load-more">Daha Fazla Yükle</button>
+        <span id="page-info"></span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Onay modal (silme için) -->
+  <div id="confirm-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-content">
+      <h3 id="confirm-title">Emin misin?</h3>
+      <p id="confirm-body">Bu gönderiyi silmek istediğine emin misin?</p>
+      <div class="modal-actions">
+        <button id="confirm-yes">Evet, sil</button>
+        <button id="confirm-no">Hayır</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.6.7/dist/axios.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/izitoast/dist/js/iziToast.min.js"></script>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
